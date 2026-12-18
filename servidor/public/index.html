@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:," />
+  <title>helPhisics — Editor & Painel de Gizmos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Coluna da Esquerda: Hierarquia e Arquivos -->
+    <aside class="panel panel-left">
+      <div class="panel-section">
+        <div class="panel-header">Hierarquia</div>
+        <ul class="tree-list">
+          <li class="active">Node3D</li>
+          <li class="muted">↳ (Sincronizado com Godot)</li>
+        </ul>
+      </div>
+
+      <div class="panel-section grow">
+        <div class="panel-header">Arquivos do Projeto</div>
+        <ul class="tree-list">
+          <li>📁 servidor</li>
+          <li class="indent">📄 assinaturas.hph</li>
+          <li class="indent">📄 server.js</li>
+          <li>📁 addons/helPhisics</li>
+          <li class="indent">📄 helPhisics_plugin.gd</li>
+          <li class="indent">📄 gizmo_fisica.gd</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Centro (Cima): Viewport 3D / Área de Trabalho -->
+    <main class="panel panel-center-top">
+      <div class="panel-header">
+        <span>Viewport 3D (Godot)</span>
+        <span class="badge-subtle">Modo Gizmo Ativo</span>
+      </div>
+      <div class="viewport-placeholder">
+        <p>Os gizmos 3D são renderizados diretamente na viewport do Godot.</p>
+        <p class="hint">Use o painel à direita para filtrar pastas e ajustar os valores em tempo real.</p>
+      </div>
+    </main>
+
+    <!-- Centro (Baixo): Código / Log -->
+    <section class="panel panel-center-bottom">
+      <div class="panel-header">Console & Atividade WebSocket</div>
+      <div id="log-container" class="log-container">
+        <div class="log-line muted">Aguardando eventos...</div>
+      </div>
+    </section>
+
+    <!-- Direita (Altura Inteira): Painel de Gizmos & @tags -->
+    <aside class="panel panel-right">
+      <div class="panel-header">
+        <span>Gizmos & @tags</span>
+        <span id="status" class="status-badge">Desconectado</span>
+      </div>
+
+      <div class="search-box">
+        <input id="busca-tag" type="text" placeholder="Filtrar tag ou pasta..." />
+      </div>
+
+      <div id="pastas-container" class="pastas-container">
+        <p class="hint">Aguardando catálogo de @tags do servidor...</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

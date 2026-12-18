@@ -9,7 +9,7 @@ function lerAssinaturas() {
     for (let i = 0; i < linhas.length; i++) {
         const linha = linhas[i].trim();
         if (linha.startsWith('@tag')) {
-            const matchTag = linha.match(/@tag\(([^,]+),\s*gizmo="([^"]+)",\s*cor="([^"]+)",\s*eixo="([^"]+)"\)/);
+            const matchTag = linha.match(/@tag\(([^,]+),\s*gizmo="([^"]+)",\s*cor="([^"]+)",\s*eixo="([^"]+)"(?:,\s*pasta="([^"]+)")?\)/);
             const proximaLinha = (linhas[i + 1] || '').trim();
             const matchFunc = proximaLinha.match(/func\s+([^(]+)\(([^:]+):\s*float\s*\[([-\d.]+)\s*\.\.\s*([-\d.]+)\]\)/);
 
@@ -19,6 +19,7 @@ function lerAssinaturas() {
                     gizmo: matchTag[2],
                     cor: matchTag[3],
                     eixo: matchTag[4],
+                    pasta: matchTag[5] || 'Geral',
                     funcao: matchFunc[1].trim(),
                     parametro: matchFunc[2].trim(),
                     min: parseFloat(matchFunc[3]),
@@ -26,6 +27,7 @@ function lerAssinaturas() {
                     valorAtual: (parseFloat(matchFunc[3]) + parseFloat(matchFunc[4])) / 2
                 });
             }
+
         }
     }
     return tags;
@@ -40,10 +42,19 @@ wss.on('connection', (ws) => {
     const catalogo = lerAssinaturas();
     ws.send(JSON.stringify({ tipo: 'CATALOGO_TAGS', dados: catalogo }));
 
-    ws.on('message', (mensagem) => {
+        ws.on('message', (mensagem) => {
         const pacote = JSON.parse(mensagem);
         if (pacote.tipo === 'ATUALIZAR_PARAMETRO') {
             console.log(`[Atualização] Tag @${pacote.tag} -> ${pacote.parametro} = ${pacote.valor}`);
+        } else if (pacote.tipo === 'ALTERNAR_PASTA') {
+            console.log(`[Pasta] ${pacote.pasta} -> ${pacote.visivel ? 'VISÍVEL' : 'OCULTA'}`);
         }
+
+        // Repassa para os outros clientes (Navegador <-> Godot)
+        wss.clients.forEach((cliente) => {
+            if (cliente !== ws && cliente.readyState === WebSocket.OPEN) {
+                cliente.send(JSON.stringify(pacote));
+            }
+        });
     });
 });

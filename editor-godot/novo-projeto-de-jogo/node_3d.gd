@@ -8,7 +8,7 @@ func _ready() -> void:
 	if erro != OK: 
 		print("[Godot] falha ao conectar ao servidor.")
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	socket.poll()
 	var estado = socket.get_ready_state()
 	

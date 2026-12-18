@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #0f1115;
+  color: #e6e8ec;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Grid principal de 3 colunas */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 340px;
+  grid-template-rows: 1fr 200px;
+  height: 100vh;
+  gap: 2px;
+  background: #0f1115;
+}
+
+.panel {
+  background: #181b21;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-left {
+  grid-row: 1 / -1;
+}
+
+.panel-right {
+  grid-row: 1 / -1;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #1f232b;
+  border-bottom: 1px solid #2b303a;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #b4bac6;
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #2b303a;
+}
+
+.panel-section.grow {
+  flex: 1;
+  border-bottom: none;
+}
+
+/* Árvore de hierarquia / arquivos */
+.tree-list {
+  list-style: none;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.tree-list li {
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: #cfd4de;
+}
+
+.tree-list li.active {
+  background: #273245;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.tree-list li.indent {
+  padding-left: 22px;
+  color: #9aa2b1;
+}
+
+.tree-list li.muted {
+  color: #6d7585;
+  font-size: 12px;
+}
+
+/* Centro: Viewport placeholder */
+.viewport-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #8b92a2;
+  font-size: 14px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    #14161a;
+  background-size: 32px 32px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #6d7585;
+}
+
+.badge-subtle {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #273245;
+  color: #74c0fc;
+  text-transform: none;
+}
+
+/* Console / Log */
+.log-container {
+  flex: 1;
+  padding: 10px 12px;
+  overflow-y: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.log-line {
+  color: #b4bac6;
+}
+
+.log-line.muted {
+  color: #6d7585;
+}
+
+/* Direita: Status, busca e pastas de gizmos */
+.status-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #2c1f1f;
+  color: #ff6b6b;
+  text-transform: none;
+}
+
+.status-badge.online {
+  background: #1b2e22;
+  color: #51cf66;
+}
+
+.search-box {
+  padding: 10px 12px;
+  border-bottom: 1px solid #2b303a;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #2b303a;
+  background: #14161a;
+  color: #e6e8ec;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #4dabf7;
+}
+
+.pastas-container {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.pasta {
+  background: #1f232b;
+  border: 1px solid #2b303a;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.pasta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pasta-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+label.toggle {
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9aa2b1;
+  cursor: pointer;
+}
+
+.tag-card {
+  background: #262b35;
+  border-radius: 6px;
+  padding: 10px;
+  margin-top: 8px;
+  border-left: 3px solid #888;
+}
+
+.tag-nome {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #e6e8ec;
+}
+
+.controle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="range"] {
+  flex: 1;
+  accent-color: #4dabf7;
+  cursor: pointer;
+}
+
+.valor {
+  font-size: 12px;
+  width: 44px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #b4bac6;
+}
+.panel-left {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.panel-center-top {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.panel-center-bottom {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.panel-right {
+  grid-column: 3;
+  grid-row: 1 / -1;
+}

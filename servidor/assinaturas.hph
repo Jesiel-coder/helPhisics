@@ -1,6 +1,5 @@
-// Manifesto de Assinaturas Tagueadas - helPhisics
-@tag(impulso_pulo, gizmo="seta", cor="#FF0000", eixo="Y")
+@tag(impulso_pulo, gizmo="seta", cor="#FF0000", eixo="Y", pasta="Movimento")
 func aplicar_impulso(forca: float [0.0 .. 50.0])
 
-@tag(gravidade_local, gizmo="seta", cor="#8A2BE2", eixo="Y")
+@tag(gravidade_local, gizmo="seta", cor="#8A2BE2", eixo="Y", pasta="Fisica_Mundo")
 func definir_gravidade(intensidade: float [-30.0 .. 0.0])

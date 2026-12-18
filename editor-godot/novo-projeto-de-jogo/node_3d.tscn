@@ -3,4 +3,6 @@
 [ext_resource type="Script" uid="uid://cx68qcbsl4v8l" path="res://node_3d.gd" id="1_a202f"]
 
 [node name="Node3D" type="Node3D" unique_id=1482081846]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999998, 0, 0, 0)
 script = ExtResource("1_a202f")
+metadata/helPhisics_tag = false
